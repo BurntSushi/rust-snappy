@@ -169,3 +169,19 @@ jobs:
     - name: Check formatting of snappy-cpp
       run: |
         cargo fmt --manifest-path snappy-cpp/Cargo.toml -- --check
+
+  miri:
+    name: miri
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@master
+      with:
+        toolchain: nightly
+        components: miri, rust-src
+
+    - name: Run the raw encoder and decoder under Miri
+      run: cargo miri test --test miri_raw
